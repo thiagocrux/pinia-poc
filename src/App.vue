@@ -1,11 +1,12 @@
-<script setup lang="ts">
-</script>
+<script setup lang="ts"></script>
 
 <template>
   <div>
-    <p>Hello, world!</p>
+    <header>
+      <img src="./assets/pinia-logo.svg" alt="pinia logo" />
+      <h1>Pinia Tasks</h1>
+    </header>
   </div>
 </template>
 
-<style scoped>
-</style>
+<style scoped></style>
