@@ -1,0 +1,24 @@
+{
+  "tasks": [
+    {
+      "id": "1692799204821",
+      "title": "Eat ramen at Ichiraku",
+      "isFav": false
+    },
+    {
+      "id": "1692799208765",
+      "title": "Convince Sasuke to return to Konoha",
+      "isFav": true
+    },
+    {
+      "id": "1692799212345",
+      "title": "Protect the village from Akatsuki",
+      "isFav": false
+    },
+    {
+      "id": "1692799205678",
+      "title": "Become Hokage!",
+      "isFav": true
+    }
+  ]
+}

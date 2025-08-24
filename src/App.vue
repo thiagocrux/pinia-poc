@@ -1,10 +1,13 @@
 <script setup lang="ts">
+import { storeToRefs } from 'pinia';
 import { ref } from 'vue';
 import TaskDetails from './components/TaskDetails.vue';
 import TaskForm from './components/TaskForm.vue';
 import { useTaskStore } from './stores/TaskStore';
 
 const taskStore = useTaskStore();
+const { tasks, loading, favs, totalCount, favCount } = storeToRefs(taskStore);
+taskStore.getTasks();
 const filter = ref<'all' | 'favs'>('all');
 </script>
 
@@ -27,19 +30,24 @@ const filter = ref<'all' | 'favs'>('all');
       <button @click="filter = 'favs'">Fav tasks</button>
     </nav>
 
+    <!-- loading -->
+    <div v-if="loading" class="loading">Loading tasks...</div>
+
     <!-- task list -->
     <div v-if="filter === 'all'" class="task-list">
-      <p>You have {{ taskStore.totalCount }} tasks left to do</p>
-      <div v-for="task in taskStore.tasks" :key="task.id">
+      <p>You have {{ totalCount }} tasks left to do</p>
+      <div v-for="task in tasks" :key="task.id">
         <TaskDetails :task="task" />
       </div>
     </div>
     <div v-else-if="filter === 'favs'" class="task-list">
-      <p>You have {{ taskStore.favCount }} favs left to do</p>
-      <div v-for="task in taskStore.favs" :key="task.id">
+      <p>You have {{ favCount }} favs left to do</p>
+      <div v-for="task in favs" :key="task.id">
         <TaskDetails :task="task" />
       </div>
     </div>
+
+    <!-- <button @click="taskStore.$reset">reset state</button> -->
   </div>
 </template>
 

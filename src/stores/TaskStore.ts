@@ -8,20 +8,8 @@ interface Task {
 
 export const useTaskStore = defineStore('taskStore', {
   state: () => ({
-    tasks: [
-      { id: 1692799204821, title: 'Eat ramen at Ichiraku', isFav: false },
-      {
-        id: 1692799208765,
-        title: 'Convince Sasuke to return to Konoha',
-        isFav: true,
-      },
-      {
-        id: 1692799212345,
-        title: 'Protect the village from Akatsuki',
-        isFav: false,
-      },
-      { id: 1692799205678, title: 'Become Hokage!', isFav: true },
-    ],
+    tasks: [] as Task[],
+    loading: false,
   }),
   getters: {
     favs(): Task[] {
@@ -37,18 +25,42 @@ export const useTaskStore = defineStore('taskStore', {
     },
   },
   actions: {
-    addTask(task: Task) {
-      this.tasks.push(task);
+    async getTasks() {
+      this.loading = true;
+      const response = await fetch('http://localhost:3000/tasks');
+      const data = await response.json();
+      this.tasks = data;
+      this.loading = false;
     },
-    deleteTask(id: number) {
+    async addTask(task: Task) {
+      this.tasks.push(task);
+
+      await fetch('http://localhost:3000/tasks', {
+        method: 'POST',
+        body: JSON.stringify(task),
+        headers: { 'Content-Type': 'application/json' },
+      });
+    },
+    async deleteTask(id: number) {
+      await fetch(`http://localhost:3000/tasks/${id}`, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+      });
+
       this.tasks = this.tasks.filter((task) => task.id !== id);
     },
-    toggleFav(id: number) {
+    async toggleFav(id: number) {
       const task = this.tasks.find((task) => task.id === id);
 
       if (task) {
         task.isFav = !task?.isFav;
       }
+
+      await fetch(`http://localhost:3000/tasks/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ isFav: task?.isFav }),
+        headers: { 'Content-Type': 'application/json' },
+      });
     },
   },
 });
